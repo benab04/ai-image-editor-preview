@@ -2,90 +2,202 @@
 	display: flex;
 	height: 100vh;
 	width: 100%;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	background: #f5f5f5;
 }
 
 .content {
 	flex: 1;
-	padding: 2rem 3rem;
-	overflow: hidden;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	overflow-y: auto;
+	overflow-x: hidden;
+	scroll-snap-type: y mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none; /* Firefox */
+	-ms-overflow-style: none; /* IE and Edge */
+}
+
+.content::-webkit-scrollbar {
+	display: none; /* Chrome, Safari, Opera */
 }
 
 .content-inner {
-	max-width: 600px;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Shared Section Styles */
+.hero-section,
+.workflow-card {
+	min-height: 100vh;
+	height: 100vh;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 3rem 4rem;
+	box-sizing: border-box;
+}
+
+/* Hero Section */
+.hero-section {
+	text-align: left;
+	background: #f5f5f5;
+}
+
+.hero-content {
+	max-width: 520px;
+	margin: 0 auto;
 	width: 100%;
 }
 
-.content h1 {
-	font-size: 3rem;
+.hero-title {
+	font-size: 2.75rem;
 	font-weight: 700;
-	color: #ffffff;
-	margin-bottom: 0.5rem;
-	line-height: 1.2;
+	color: #1a1a1a;
+	margin-bottom: 0.75rem;
+	line-height: 1.1;
 }
 
-.subtitle {
+.hero-subtitle {
 	font-size: 1.125rem;
-	color: rgba(255, 255, 255, 0.9);
+	color: #666;
 	margin-bottom: 2rem;
+	line-height: 1.5;
 }
 
-.instructions {
-	background: rgba(255, 255, 255, 0.95);
-	border-radius: 16px;
-	padding: 1.75rem;
-	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+.feature-bubbles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
 }
 
-.instructions h2 {
-	font-size: 1.375rem;
-	color: #2d3748;
-	margin-bottom: 1.25rem;
-	font-weight: 600;
+.bubble {
+	background: #7dd3e8;
+	color: #1a1a1a;
+	padding: 1rem 1.25rem;
+	border-radius: 14px;
+	font-size: 1rem;
+	line-height: 1.45;
+	font-weight: 400;
+	max-width: calc(50% - 0.5rem);
+	flex: 1 1 calc(50% - 0.5rem);
 }
 
-.instructions ul {
+.bubble.accent {
+	background: #7dd3e8;
+	flex: 1 1 100%;
+	max-width: 100%;
+	text-align: center;
+}
+
+/* Workflow Cards */
+.workflow-card {
+	background: #f5f5f5;
+	position: relative;
+	overflow: visible;
+}
+
+.workflow-card-inner {
+	background: #ffffff;
+	border-radius: 24px;
+	padding: 2.5rem;
+	padding-bottom: 5rem;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04), 0 10px 20px rgba(0, 0, 0, 0.06),
+		0 25px 50px rgba(0, 0, 0, 0.08);
+	position: relative;
+	overflow: hidden;
+	max-width: 520px;
+	margin: 0 auto;
+	width: 100%;
+	border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.workflow-label {
+	display: block;
+	font-size: 0.875rem;
+	color: #888;
+	margin-bottom: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+}
+
+.workflow-title {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #1a1a1a;
+	margin-bottom: 1.75rem;
+	line-height: 1.15;
+}
+
+.workflow-steps {
 	list-style: none;
 	padding: 0;
 	margin: 0;
+	counter-reset: step-counter;
+	position: relative;
+	z-index: 1;
 }
 
-.instructions li {
-	display: flex;
-	gap: 1rem;
+.workflow-steps li {
+	position: relative;
+	padding-left: 2rem;
 	margin-bottom: 1.25rem;
-	align-items: flex-start;
+	font-size: 1.0625rem;
+	color: #444;
+	line-height: 1.55;
 }
 
-.instructions li:last-child {
+.workflow-steps li:last-child {
 	margin-bottom: 0;
 }
 
-.step {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-	color: white;
+.workflow-steps li::before {
+	counter-increment: step-counter;
+	content: counter(step-counter) ")";
+	position: absolute;
+	left: 0;
+	color: #555;
+	font-weight: 500;
+}
+
+.workflow-decoration {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 140px;
+	height: 100px;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.workflow-decoration::before {
+	content: "";
+	position: absolute;
+	bottom: -20px;
+	right: 40px;
+	width: 90px;
+	height: 90px;
+	background: linear-gradient(
+		135deg,
+		rgba(125, 211, 232, 0.6) 0%,
+		rgba(125, 211, 232, 0.3) 100%
+	);
 	border-radius: 50%;
-	font-weight: 600;
-	font-size: 0.875rem;
-	flex-shrink: 0;
 }
 
-.instructions li div {
-	flex: 1;
-}
-
-.instructions strong {
-	color: #667eea;
-	display: block;
-	margin-bottom: 0.25rem;
+.workflow-decoration::after {
+	content: "";
+	position: absolute;
+	bottom: -30px;
+	right: -20px;
+	width: 110px;
+	height: 110px;
+	background: linear-gradient(
+		135deg,
+		rgba(125, 211, 232, 0.5) 0%,
+		rgba(125, 211, 232, 0.2) 100%
+	);
+	border-radius: 50%;
 }
 
 /* Phone Container */
@@ -96,7 +208,10 @@
 	/* Margin on all four sides around the phone */
 	--phone-margin: clamp(16px, 3vw, 32px);
 	padding: var(--phone-margin);
-	background: rgba(0, 0, 0, 0.05);
+	background: #f0f0f0;
+	flex-shrink: 0;
+	height: 100vh;
+	overflow: hidden;
 }
 
 .phone-frame {
@@ -157,16 +272,28 @@
 
 /* Mobile: Full view */
 @media (max-width: 1024px) {
-	.content {
+	.hero-section,
+	.workflow-card {
+		padding: 2rem 2.5rem;
+	}
+
+	.hero-title {
+		font-size: 2.25rem;
+	}
+
+	.workflow-title {
+		font-size: 1.75rem;
+	}
+
+	.workflow-card-inner {
 		padding: 2rem;
+		padding-bottom: 4.5rem;
 	}
 
-	.phone-container {
-		/* Keep some margin but adapt with variable */
-		padding: var(--phone-margin);
+	.bubble {
+		flex: 1 1 100%;
+		max-width: 100%;
 	}
-
-	/* Remove fixed tablet sizes; responsive rules above handle sizing */
 }
 
 @media (max-width: 768px) {
@@ -183,6 +310,7 @@
 		padding: 0;
 		background: none;
 		flex: 1;
+		height: auto;
 	}
 
 	.phone-frame {
