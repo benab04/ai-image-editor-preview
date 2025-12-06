@@ -40,6 +40,47 @@ function App() {
 
 							{/* Feature Cards Grid */}
 							<div className="feature-grid">
+
+
+							</div>
+
+
+						</div>
+					</section>
+					<section className="hero-section">
+						<div className="hero-content">
+							{/* Logo and Branding */}
+							{/* <div className="brand-header">
+								<div className="ps-logo">Ps</div>
+								<span className="creative-cloud">
+									<svg
+										className="sparkle-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											d="M12 2L13.09 8.26L19 6L14.74 10.91L21 12L14.74 13.09L19 18L13.09 15.74L12 22L10.91 15.74L5 18L9.26 13.09L3 12L9.26 10.91L5 6L10.91 8.26L12 2Z"
+											fill="currentColor"
+										/>
+									</svg>
+									CREATIVE CLOUD
+								</span>
+							</div> */}
+
+							<h1 className="hero-title">
+								List of Features
+								<br />
+								{/* <span className="gradient-text">
+									Reimagining Photoshop - The AI Editor of 2030
+								</span> */}
+							</h1>
+							{/* <p className="hero-subtitle">
+								Adobe's AI Editor for 2030 brings conversational, intuitive, and context-aware editing to every creator. With natural-language controls, semantic understanding, and mobile-first efficiency, it makes complex edits effortless. Creators stay fully in control through responsive sliders, dynamic layers, and intelligent suggestions.
+							</p> */}
+
+							{/* Feature Cards Grid */}
+							<div className="feature-grid">
 								<div className="feature-card">
 									<div className="feature-card-header">
 										<div className="feature-icon purple">
@@ -207,47 +248,6 @@ function App() {
 										Move and reposition objects naturally, while the system handles extraction, cleanup, and seamless blending
 									</p>
 								</div>
-
-							</div>
-
-
-						</div>
-					</section>
-					<section className="hero-section">
-						<div className="hero-content">
-							{/* Logo and Branding */}
-							<div className="brand-header">
-								<div className="ps-logo">Ps</div>
-								<span className="creative-cloud">
-									<svg
-										className="sparkle-icon"
-										viewBox="0 0 24 24"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-									>
-										<path
-											d="M12 2L13.09 8.26L19 6L14.74 10.91L21 12L14.74 13.09L19 18L13.09 15.74L12 22L10.91 15.74L5 18L9.26 13.09L3 12L9.26 10.91L5 6L10.91 8.26L12 2Z"
-											fill="currentColor"
-										/>
-									</svg>
-									CREATIVE CLOUD
-								</span>
-							</div>
-
-							<h1 className="hero-title">
-								Adobe
-								<br />
-								<span className="gradient-text">
-									Reimagining Photoshop - The AI Editor of 2030
-								</span>
-							</h1>
-							<p className="hero-subtitle">
-								Adobe's AI Editor for 2030 brings conversational, intuitive, and context-aware editing to every creator. With natural-language controls, semantic understanding, and mobile-first efficiency, it makes complex edits effortless. Creators stay fully in control through responsive sliders, dynamic layers, and intelligent suggestions.
-							</p>
-
-							{/* Feature Cards Grid */}
-							<div className="feature-grid">
-
 								<div className="feature-card">
 									<div className="feature-card-header">
 										<div className="feature-icon purple">
